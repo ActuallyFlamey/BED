@@ -1,6 +1,6 @@
 {
   "$GMProject":"v1",
-  "%Name":"DELTARUNE Fixed Testing",
+  "%Name":"BetterEngineDELTARUNE",
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
@@ -75,7 +75,7 @@
   "MetaData":{
     "IDEVersion":"2026.0.0.16",
   },
-  "name":"DELTARUNE Fixed Testing",
+  "name":"BetterEngineDELTARUNE",
   "resources":[
     {"id":{"name":"fnt_cjkc_main_small","path":"fonts/fnt_cjkc_main_small/fnt_cjkc_main_small.yy",},},
     {"id":{"name":"fnt_cjkc_main","path":"fonts/fnt_cjkc_main/fnt_cjkc_main.yy",},},
