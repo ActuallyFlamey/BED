@@ -87,7 +87,7 @@ save_init();
 
 ini_open("deltarune.ini");
 
-var lang = get_save("GENERAL", "LANG", SAVE_TYPE.STRING);
+var lang = get_save("General", "Language", SAVE_TYPE.STRING);
 var lang_type = get_lang_type(lang);
 
 global.main = {
@@ -97,8 +97,11 @@ global.main = {
 	
 	speed: game_get_speed(gamespeed_fps),
 
-	volume: get_save("GENERAL", "Volume"),
-	autorun: get_save("GENERAL", "AutoRun")
+	volume: {
+		music: get_save("General", "MusicVolume"),
+		sfx: get_save("General", "SFXVolume")
+	},
+	autorun: get_save("General", "AutoRun")
 };
 
 global.fonts = {

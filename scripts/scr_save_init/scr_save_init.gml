@@ -2,20 +2,11 @@
 function save_init() {
     ini_open("deltarune.ini");
         
-    ini_write_if_not_exists("GENERAL", "LANG", "en");
-    ini_write_if_not_exists("GENERAL", "Fullscreen", 0);
-	ini_write_if_not_exists("GENERAL", "Volume", 100);
-	ini_write_if_not_exists("GENERAL", "AutoRun", 0);
-    
-    for (var i = 1; i <= global.LATEST_CHAPTER; i++) {
-        for (var j = 0; j <= 2; j++) {
-            ini_write_if_not_exists("GENERAL", $"Ch{i}", 0);
-            ini_write_if_not_exists($"CH{i}", $"Status{j}", 0);
-            ini_write_if_not_exists($"CH{i}", $"Ura{j}", 0);
-        }
-    }
-    
-    ini_close();
+    ini_write_if_not_exists("General", "Language", "en");
+    ini_write_if_not_exists("General", "Fullscreen", 0);
+	ini_write_if_not_exists("General", "MusicVolume", 100);
+	ini_write_if_not_exists("General", "SFXVolume", 100);
+	ini_write_if_not_exists("General", "AutoRun", 0);
     
     ini_open("controls.ini");
     
