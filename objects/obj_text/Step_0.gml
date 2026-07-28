@@ -11,7 +11,7 @@ else if (char < textlen) {
 	char += curr.typer.speed;
 
 	if (!char_is_punctuation(currchar))
-		audio_play_sound(curr.typer.sound, 10, false, global.main.volume.sfx / 100, 0, curr.typer.pitch);
+		text_sound(curr.typer);
 
 	if (skippable && skip)
 		char = textlen;

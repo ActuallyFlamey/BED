@@ -11,11 +11,21 @@ function Typer(_sound = snd_text_generic, _font = global.fonts.main, _speed = 1,
 	effect = _effect;
 	pitch = _pitch;
 	
+	defaults = { speed, sound, font, effect, pitch };
+	
 	static set_sound = function (new_sound) { sound = new_sound; }
 	static set_font = function (new_font) { font = new_font; }
 	static set_speed = function (new_speed) { speed = new_speed; }
 	static set_effect = function (new_effect) { effect = new_effect; }
 	static set_pitch = function (new_pitch) { pitch = new_pitch; }
+	
+	static reset = function () {
+		speed = defaults.speed;
+		sound = defaults.sound;
+		font = defaults.font;
+		effect = defaults.effect;
+		pitch = defaults.pitch;
+	}
 }
 
 global.typers.generic = new Typer();

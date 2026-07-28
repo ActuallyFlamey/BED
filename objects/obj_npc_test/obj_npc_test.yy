@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_npc_test",
-    "path":"sprites/spr_npc_test/spr_npc_test.yy",
+    "name":"spr_chara_dw_susie_rpg_normal_d",
+    "path":"sprites/spr_chara_dw_susie_rpg_normal_d/spr_chara_dw_susie_rpg_normal_d.yy",
   },
   "spriteMaskId":null,
   "visible":true,
