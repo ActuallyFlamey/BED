@@ -1,0 +1,20 @@
+{
+    "data": {
+        "read": {
+            "test": [
+                [
+                    "* Ehi, grazie per aver interagito,\nidiota!\n* Lo farai ancora?",
+                    "* Perché probabilmente non dovresti..."
+                ],
+                [
+                    "* ...ok.",
+                    "* Stai solamente facendo lo stupido, eh?"
+                ],
+                [
+                    "* EHI IDIOTA!\n* TI HO DETTO DI SMETTERE!\n* VAI VIA!!!",
+                    "* Niente più faccia per te."
+                ]
+            ]
+        }
+    }
+}

@@ -1,0 +1,1 @@
+function DWRalsei() : Character("chara/dw/ralsei") constructor {}

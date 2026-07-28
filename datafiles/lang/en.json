@@ -1,0 +1,20 @@
+{
+    "data": {
+        "read": {
+            "test": [
+                [
+                    "* Hey, thanks for interacting,\ndumbass!\n* You gonna do it again?",
+                    "* Cuz you probably shouldn't."
+                ],
+                [
+                    "* ...okay.",
+                    "* So you're just messing around."
+                ],
+                [
+                    "* HEY DUMBASS!\n* I TOLD YOU TO STOP!\n* GO AWAY!!!",
+                    "* No more portrait for you."
+                ]
+            ]
+        }
+    }
+}

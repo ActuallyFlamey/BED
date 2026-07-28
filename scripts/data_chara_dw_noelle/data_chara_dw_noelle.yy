@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_chara_dw_noelle",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_chara_dw_noelle",
+  "parent":{
+    "name":"party",
+    "path":"folders/data/character/dark/party.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

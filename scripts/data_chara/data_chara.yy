@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_chara",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_chara",
+  "parent":{
+    "name":"character",
+    "path":"folders/data/character.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

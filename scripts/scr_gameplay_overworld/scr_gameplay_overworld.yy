@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_gameplay_overworld",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_gameplay_overworld",
+  "parent":{
+    "name":"overworld",
+    "path":"folders/scripts/gameplay/overworld.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

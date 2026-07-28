@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_btncheck",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_btncheck",
+  "parent":{
+    "name":"checks",
+    "path":"folders/scripts/checks.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

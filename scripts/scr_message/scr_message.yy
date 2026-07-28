@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_message",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_message",
+  "parent":{
+    "name":"text",
+    "path":"folders/scripts/text.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

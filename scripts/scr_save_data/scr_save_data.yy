@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_save_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_save_data",
+  "parent":{
+    "name":"save",
+    "path":"folders/scripts/save.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_chara_dw_kris",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_chara_dw_kris",
+  "parent":{
+    "name":"party",
+    "path":"folders/data/character/dark/party.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

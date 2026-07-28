@@ -1,0 +1,1 @@
+function DWSusie() : Character("chara/dw/susie") constructor {}
