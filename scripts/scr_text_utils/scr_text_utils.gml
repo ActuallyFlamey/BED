@@ -36,6 +36,12 @@ function char_to_color(char) {
 			return c_yellow;
 		case "r":
 			return c_red;
+		case "g":
+			return c_lime;
+		case "b":
+			return c_blue;
+		case "x":
+			return c_black;
 	}
 }
 

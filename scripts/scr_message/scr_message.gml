@@ -1,11 +1,21 @@
 /// @desc Text data.
 /// @param {String} _line The message line to write.
 /// @param {Asset.GMSprite} _portrait [Optional] The portrait to display. Default is `noone`.
-/// @param {Struct.Message} _minimsgs [Optional] Mini-messages to append.
+/// @param {Struct.MiniMessage} _minimsgs [Optional] Mini-messages to append.
 function Message(_line, _portrait = noone, _minimsgs = []) constructor {
 	line = _line;
 	portrait = _portrait;
-	minimsgs = _minimsgs
+	minimsgs = _minimsgs;
+}
+
+/// @desc Tiny message data.
+/// @param {String} _line The message line to write.
+/// @param {Asset.GMSprite} _portrait [Optional] The portrait to display. Default is `noone`.
+/// @param {Array} _coords [Optional] The coordinates in the MiniMessage grid. Default is `[0, 0]`.
+function MiniMessage(_line, _portrait = noone, _coords = [0, 0],) constructor {
+	line = _line;
+	portrait = _portrait;
+	coords = _coords;
 }
 
 /// @desc Creates a textbox and displays a series of messages.

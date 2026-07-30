@@ -1,8 +1,8 @@
 var curr = messages[page];
 var textlen = string_length(curr.line);
 
-var cont = btncheck("confirm");
-var skip = btncheck("cancel");
+var cont = btncheck_pressed("confirm");
+var skip = btncheck_pressed("cancel");
 var bigskip = btncheck("menu");
 
 if (skippable && bigskip) next();

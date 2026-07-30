@@ -142,6 +142,9 @@ global.controls = {
 
 ini_close();
 
+global.save = {};
+global.ephemerals = {};
+
 global.typers = {};
 
 global.dark = true;

@@ -46,18 +46,15 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 			var checky = chara.y - 12 + lengthdir_y(dist, dir);
 			var checkpad = 20;
 			
-			var readable = collision_rectangle(
+			var interactable = collision_rectangle(
 				checkx - checkpad, checky - checkpad,
 				checkx + checkpad, checky + checkpad,
-				obj_readable,
+				obj_interactable,
 				false, true
 			);
 			
-			if (readable != noone) {
-				var index = clamp(readable.interacted, 0, array_length(readable.data.interactions) - 1);
-				text_display(readable.data.interactions[index], { speaker: readable });
-				readable.interacted++;
-			}
+			if (interactable != noone) 
+				interactable.interact();
 		}
 	}
 	

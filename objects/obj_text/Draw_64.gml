@@ -83,80 +83,103 @@ for (var i = 1; i <= string_length(raw); i++) {
 }
 
 if (char >= string_length(curr.line) && array_length(curr.minimsgs) != 0) {
-	mini_anim += 5 / global.main.speed;
-	
-	draw_set_font(global.fonts.main_small);
+    mini_anim += 5 / global.main.speed;
 
-	var minimsgx = startx + boxw - (margin * 1.5);
-	var minimsgy = starty + boxh - (margin * 1.5);
-	
-	for (var i = array_length(curr.minimsgs) - 1; i >= 0; i--) {
+    draw_set_font(global.fonts.main_small);
+
+    var grid = []; 
+    var vacantw = boxw / 5;
+
+    for (var i = 0; i < array_length(curr.minimsgs); i++) {
         var msg = curr.minimsgs[i];
+
+        while (array_length(grid) <= msg.coords[1]) array_push(grid, []);
+        var row = grid[msg.coords[1]];
+        var gx = msg.coords[0];
+
+        while (gx < array_length(row) && row[gx] != undefined) {
+            gx++;
+        }
+        
         var msg_clean = text_clean(msg.line);
-		
-		var locanim = clamp(mini_anim - (i * 0.75), 0, 1);
-		
-		var minimsga = locanim;
-		var ease_out = 1 - power(1 - locanim, 3);
-		var slide_offset = (1 - ease_out) * 48;
+        var portw = (msg.portrait != noone) ? sprite_get_width(msg.portrait) : 0;
+        var porth = (msg.portrait != noone) ? sprite_get_height(msg.portrait) : 0;
         
-        var textw = string_width(msg_clean);
-        var portw = 0;
-        var porth = 0;
+        while (array_length(row) <= gx) array_push(row, undefined);
         
-        if (msg.portrait != noone) {
-            portw = sprite_get_width(msg.portrait);
-            porth = sprite_get_height(msg.portrait);
-        }
+        row[gx] = {
+            msg: msg,
+            portw: portw,
+            porth: porth,
+            elemw: string_width(msg_clean) + (portw > 0 ? portw + 16 : 0),
+            anim_index: i
+        };
+    }
+
+    var basex = startx + boxw - (margin * 1.5);
+    var basey = starty + boxh - (margin * 1.5);
+
+    for (var gy = 0; gy < array_length(grid); gy++) {
+        var row = grid[gy];
+        var currx = basex;
+        var curry = basey - (54 * gy);
         
-        minimsgx -= textw;
-        var drawmsgx = minimsgx;
-        
-        if (msg.portrait) {
-            minimsgx -= (portw + 16);
-        }
-        var drawportx = minimsgx;
-  
-        if (msg.portrait) {
-            draw_sprite_ext(
-                msg.portrait, 0, 
-                drawportx + slide_offset, minimsgy - porth + 8, 
-                1, 1, 0, c_white, minimsga
-            );
-        }
-        
-        var miniraw = msg.line;
-        var minidraw_col = c_white;
-        var char_drawx = drawmsgx;
-        var char_drawy = minimsgy - string_height("A") - 4;
-        
-        for (var j = 1; j <= string_length(miniraw); j++) {
-            var currchar = string_char_at(miniraw, j);
+        for (var gx = 0; gx < array_length(row); gx++) {
+            var cell = row[gx];
             
-            if (currchar == "\\") {
-                var mcmd = string_char_at(miniraw, j + 1);
-
-                switch (mcmd) {
-					case "c":
-						minidraw_col = char_to_color(string_char_at(miniraw, j + 2));
-						if (minidraw_col == c_white) minidraw_col = speaker.data.typer.color;
-						break;
-				}
-
-                j += 2;
+            if (cell == undefined) {
+                currx -= vacantw;
                 continue;
             }
-            
-            draw_text_color(
-                char_drawx + slide_offset, char_drawy, currchar,
-				global.dark ? c_white : minidraw_col, global.dark ? c_white : minidraw_col, 
-                minidraw_col, minidraw_col,
-                minimsga
-            );
-            
-            char_drawx += string_width(currchar);
+
+            var locanim = clamp(mini_anim - (cell.anim_index * 0.75), 0, 1);
+            if (locanim <= 0) {
+                currx -= (cell.elemw + 32);
+                continue;
+            }
+
+            var ease_out = 1 - power(1 - locanim, 3);
+            var slide_offset = (1 - ease_out) * 48;
+
+            var minidrawx = currx - cell.elemw;
+
+            if (cell.portw > 0) {
+                draw_sprite_ext(
+                    cell.msg.portrait, 0, 
+                    minidrawx + slide_offset, curry - cell.porth + 8, 
+                    1, 1, 0, c_white, locanim
+                );
+                minidrawx += cell.portw + 16;
+            }
+
+            var minidraw_col = c_white;
+            var chary = curry - string_height("A") - 4;
+            var miniraw = cell.msg.line;
+
+            for (var j = 1; j <= string_length(miniraw); j++) {
+                var currchar = string_char_at(miniraw, j);
+                
+                if (currchar == "\\") {
+                    if (string_char_at(miniraw, j + 1) == "c") {
+                        minidraw_col = char_to_color(string_char_at(miniraw, j + 2));
+                        if (minidraw_col == c_white) minidraw_col = speaker.data.typer.color;
+                    }
+                    j += 2;
+                    continue;
+                }
+
+                var upcol = global.dark ? c_white : minidraw_col;
+                draw_text_color(
+                    minidrawx + slide_offset, chary, currchar,
+                    upcol, upcol,
+					minidraw_col, minidraw_col,
+					locanim
+                );
+
+                minidrawx += string_width(currchar);
+            }
+
+            currx -= (cell.elemw + 32);
         }
-        
-        minimsgx -= 64;
     }
 }

@@ -4,27 +4,40 @@ function Readable(_id) constructor {
 	typer = global.typers.generic;
 
 	lines = [];
-	interactions = [];
+	interactions = {};
 }
 
 function TestReadable() : Readable("read/test") constructor {
 	typer = global.typers.generic;
 	lines = get_line($"data/{readable_id}");
 
-	interactions = [
-		[
-			new Message(lines[0][0]),
-			new Message(lines[0][1], noone, [
-				new Message(lines[0][2][0], spr_text_susie_excited)
-			]),
+	interactions = {
+		normal: [
+			[
+				new Message(lines.normal[0][0]),
+				new Message(lines.normal[0][1], noone, [
+					new MiniMessage(lines.normal[0][2][0], spr_text_susie_annoyed)
+				]),
+			],
+			[
+				new Message(lines.normal[1][0]),
+				new Message(lines.normal[1][1])
+			],
+			[
+				new Message(lines.normal[2][0]),
+				new Message(lines.normal[2][1])
+			]
 		],
-		[
-			new Message(lines[1][0]),
-			new Message(lines[1][1])
-		],
-		[
-			new Message(lines[2][0]),
-			new Message(lines[2][1])
+		alt: [
+			[
+				new Message(lines.alt[0][0], noone, [
+					new MiniMessage(lines.alt[0][1][0], spr_text_susie_excited),
+				]),
+				new Message("", noone, [
+					new MiniMessage(lines.alt[0][2][0], spr_text_susie_annoyed, [2, 1]),
+					new MiniMessage(lines.alt[0][2][1])
+				]),
+			]
 		]
-	]
+	}
 }

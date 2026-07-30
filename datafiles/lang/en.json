@@ -1,23 +1,37 @@
 {
     "data": {
         "read": {
-            "test": [
-                [
-                    "* This \\cyBetter     Engine\\cw for\n   \\cyDELTARUNE\\cw is\n      \\cyPissing\\cw me off.",
-                    "* I'm the     \\cyOriginal\n              ^1starwalker\\cw.",
+            "test": {
+                "normal": [
                     [
-                        "That's so \\cyoriginal\\cw!"
+                        "* hi. ^2im trampled penis.",
+                        "* dont interact w me. ^3pls.",
+                        [
+                            "But what if we do?"
+                        ]
+                    ],
+                    [
+                        "* ok bruh... ^1i see you.",
+                        "* you gotta stop bruh"
+                    ],
+                    [
+                        "* thats it. prepare 4 my transformation...",
+                        "* ...^5i dont have one."
                     ]
                 ],
-                [
-                    "* You. ^2Interacting again.",
-                    "* That ^1is also    \\cyPissing\\cw\n      me off."
-                ],
-                [
-                    "* I won't be your so-called \"Original\"\n\"Starwalker\" anymore.",
-                    "* Or  \\cymaybe\\cw,    I \\cywill\\cw.\n* But \\crnot that much\\cw."
+                "alt": [
+                    [
+                        "* why did she leave",
+                        [
+                            "It's because she's \\cygay\\cw as \\crhell\\cw for me",
+                        ],
+                        [
+                            "Also how did you see through the wall",
+                            "* my full name is trampled penis gaster"
+                        ]
+                    ]
                 ]
-            ]
+            }
         }
     }
 }

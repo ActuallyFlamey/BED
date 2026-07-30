@@ -3,19 +3,19 @@
         "read": {
             "test": [
                 [
-                    "* Questo \\cyEngine     Migliore\\cw per\n   \\cyDELTARUNE\\cw mi sta\n      facendo   \\cyIncazzare\\cw",
-                    "* Sono lo     \\cystarwalker\n              ^1Originale\\cw.",
+                    "* Questo \\cgEngi\\cwne     Mig\\crliore\\cw per\n   \\cgDEL\\cwTAR\\crUNE\\cw mi sta\n      facendo   \\cgInc\\cwazz\\crare\\cw",
+                    "* Sono lo     \\cgstar\\cwwal\\crker\n              ^1\\cgIta\\cwli\\crano\\cw.",
                     [
-                        "È così \\cyoriginale\\cw!"
+                        "È così \\cgita\\cwli\\crano\\cw!"
                     ]
                 ],
                 [
                     "* Tu. ^2Che interagisci ancora.",
-                    "* Anche quello ^1mi  fa    \\cyIncazzare\\cw"
+                    "* Anche quello ^1mi  fa    \\cgInc\\cwazz\\crare\\cw"
                 ],
                 [
-                    "* Non sarò più il tuo \"Starwalker\"\n\"Originale\".",
-                    "* O  \\cyforse\\cw,    lo \\cysarò\\cw.\n* Ma \\crnon più di tanto\\cw."
+                    "* Non sarò più il tuo \"Starwalker\"\n\"Italiano\".",
+                    "* O  \\cgfo\\cwr\\crse\\cw,    lo \\cgs\\cwar\\crò\\cw.\n* Ma \\crnon più di tanto\\cw."
                 ]
             ]
         }

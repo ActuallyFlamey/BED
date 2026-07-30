@@ -1,7 +1,7 @@
 /// @desc Creates a path inside a struct and returns it, or just returns it if it exists.
 /// @param {Struct} struct The struct to operate on.
 /// @param {String} path Path to create in "key1/key2/key3/..." format.
-/// @returns {Struct} The created or found path.
+/// @returns {Any} The created or found path's value.
 function struct_path(struct, path) {
 	var deconstructed_path = string_split(path, "/", true, 1);
 	

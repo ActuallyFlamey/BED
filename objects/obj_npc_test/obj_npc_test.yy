@@ -1,7 +1,9 @@
 {
   "$GMObject":"",
   "%Name":"obj_npc_test",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_npc_test",
   "overriddenProperties":[
@@ -33,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_npc_originalstarwalker",
-    "path":"sprites/spr_npc_originalstarwalker/spr_npc_originalstarwalker.yy",
+    "name":"spr_npc_trampledpenis",
+    "path":"sprites/spr_npc_trampledpenis/spr_npc_trampledpenis.yy",
   },
   "spriteMaskId":null,
   "visible":true,
