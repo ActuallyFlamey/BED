@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_chara_dw_susie_rpg_normal_d",
-    "path":"sprites/spr_chara_dw_susie_rpg_normal_d/spr_chara_dw_susie_rpg_normal_d.yy",
+    "name":"spr_npc_originalstarwalker",
+    "path":"sprites/spr_npc_originalstarwalker/spr_npc_originalstarwalker.yy",
   },
   "spriteMaskId":null,
   "visible":true,

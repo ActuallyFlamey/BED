@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_char_utils",
+  "%Name":"scr_text_utils",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_char_utils",
+  "name":"scr_text_utils",
   "parent":{
     "name":"utils",
     "path":"folders/scripts/utils.yy",

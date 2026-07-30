@@ -1,15 +1,17 @@
 page = 0;
 char = 0;
+mini_anim = 0;
 
-currchar = "";
+wait_timer = 0;
+auto_next_timer = auto_next_secs != -1 ? auto_next_secs * global.main.speed : undefined;
 
-var margin = 28;
+margin = 28;
 
 boxw = boxw == -1 ? display_get_gui_width() - (margin * 2) : boxw;
 boxh = boxh == -1 ? display_get_gui_height() / 3.34 : boxh;
 
 var unset = x == -1 && y == -1;
-var ycalc = display_get_gui_height() - boxh - global.party.members[0].y;
+var ycalc = display_get_gui_height() - boxh - speaker.y;
 startx = unset ? margin : x;
 starty = unset ? (box && ycalc >= 0 ? display_get_gui_height() - boxh - (margin / 2) : margin / 2) : y;
 
@@ -22,6 +24,10 @@ if (lock_movement)
 function next() {
 	page++;
 	char = 0;
+	mini_anim = 0;
+	
+	if (auto_next_timer != undefined)
+		auto_next_timer = auto_next_mul * global.main.speed;
 	
 	textx = startx + (box * 40);
 	

@@ -5,16 +5,40 @@ var cont = btncheck("confirm");
 var skip = btncheck("cancel");
 var bigskip = btncheck("menu");
 
-if (skippable && bigskip)
-	next();
+if (skippable && bigskip) next();
 else if (char < textlen) {
-	char += curr.typer.speed;
+	if (wait_timer <= 0) {
+		var oldfloor = floor(char);
+		char += 30 * speaker.data.typer.speed / global.main.speed;
+		var newfloor = floor(char);
 
-	if (!char_is_punctuation(currchar))
-		text_sound(curr.typer);
+		if (newfloor > oldfloor) {
+			var currchar = string_char_at(curr.line, newfloor);
+			
+			switch (currchar) {
+				case "^":
+					var mul = real(string_char_at(curr.line, newfloor + 1));
+				
+					wait_timer = mul * global.main.speed / 5;
+					char++;
+					exit;
+				case "\\":
+					char += 2;
+					exit;
+			}
+
+			if (!char_is_punctuation(currchar))
+				text_sound(speaker.data.typer);
+		}
+	} else wait_timer--;
 
 	if (skippable && skip)
 		char = textlen;
 }
-else if (cont)
-	next();
+else if (cont) next();
+else {
+	if (auto_next_timer != undefined) {
+		if (auto_next_timer > 0) auto_next_timer--;
+		else next();
+	};
+}

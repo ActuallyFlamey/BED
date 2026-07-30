@@ -3,18 +3,22 @@
         "read": {
             "test": [
                 [
-                    "* Ehi, grazie per aver interagito,\nidiota!\n* Lo farai ancora?",
-                    "* Perché probabilmente non dovresti..."
+                    "* Questo \\cyEngine     Migliore\\cw per\n   \\cyDELTARUNE\\cw mi sta\n      facendo   \\cyIncazzare\\cw",
+                    "* Sono lo     \\cystarwalker\n              ^1Originale\\cw.",
+                    [
+                        "È così \\cyoriginale\\cw!"
+                    ]
                 ],
                 [
-                    "* ...ok.",
-                    "* Stai solamente facendo lo stupido, eh?"
+                    "* Tu. ^2Che interagisci ancora.",
+                    "* Anche quello ^1mi  fa    \\cyIncazzare\\cw"
                 ],
                 [
-                    "* EHI IDIOTA!\n* TI HO DETTO DI SMETTERE!\n* VAI VIA!!!",
-                    "* Niente più faccia per te."
+                    "* Non sarò più il tuo \"Starwalker\"\n\"Originale\".",
+                    "* O  \\cyforse\\cw,    lo \\cysarò\\cw.\n* Ma \\crnon più di tanto\\cw."
                 ]
             ]
         }
     }
 }
+

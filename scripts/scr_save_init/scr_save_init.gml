@@ -4,6 +4,7 @@ function save_init() {
         
     ini_write_if_not_exists("General", "Language", "en");
     ini_write_if_not_exists("General", "Fullscreen", 0);
+	ini_write_if_not_exists("General", "FPSLimit", 60);
 	ini_write_if_not_exists("General", "MusicVolume", 100);
 	ini_write_if_not_exists("General", "SFXVolume", 100);
 	ini_write_if_not_exists("General", "AutoRun", 0);

@@ -90,6 +90,9 @@ ini_open("deltarune.ini");
 var lang = get_save("General", "Language", SAVE_TYPE.STRING);
 var lang_type = get_lang_type(lang);
 
+var fpslimit = get_save("General", "FPSLimit");
+game_set_speed(fpslimit == 0 ? display_get_frequency() : fpslimit, gamespeed_fps);
+
 global.main = {
 	lang,
 	lang_type,
@@ -141,6 +144,7 @@ ini_close();
 
 global.typers = {};
 
+global.dark = true;
 global.gpmode = GAMEPLAY_MODE.RPG;
 
 global.speed_mul = {

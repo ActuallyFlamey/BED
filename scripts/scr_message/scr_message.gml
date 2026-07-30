@@ -1,11 +1,11 @@
 /// @desc Text data.
 /// @param {String} _line The message line to write.
-/// @param {Struct.Typer} _typer [Optional] The typer to use. Default is `global.typers.generic`.
 /// @param {Asset.GMSprite} _portrait [Optional] The portrait to display. Default is `noone`.
-function Message(_line, _typer = global.typers.generic, _portrait = noone) constructor {
+/// @param {Struct.Message} _minimsgs [Optional] Mini-messages to append.
+function Message(_line, _portrait = noone, _minimsgs = []) constructor {
 	line = _line;
-	typer = _typer;
 	portrait = _portrait;
+	minimsgs = _minimsgs
 }
 
 /// @desc Creates a textbox and displays a series of messages.

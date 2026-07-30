@@ -22,6 +22,21 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 		chara.depth = -chara.y;
 	}
 	
+	static get_facing_direction = function () {
+		var side = array_last(string_split(sprite_get_name(party.members[0].sprite_index), "_"));
+		
+		switch (side) {
+			case "u":
+				return 90;
+			case "l":
+				return 180;
+			case "r":
+				return 0;
+			case "d":
+				return 270;
+		}
+	}
+	
 	static check_interaction = function (chara) {
 		if (btncheck_pressed("confirm")) {
 			var dir = get_facing_direction();
@@ -40,7 +55,7 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 			
 			if (readable != noone) {
 				var index = clamp(readable.interacted, 0, array_length(readable.data.interactions) - 1);
-				text_display(readable.data.interactions[index]);
+				text_display(readable.data.interactions[index], { speaker: readable });
 				readable.interacted++;
 			}
 		}
@@ -59,7 +74,7 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 		
 		run = btncheck("cancel") ^ global.main.autorun;
 		runtime = run && is_moving ? runtime + 1 : 0;
-		is_fast = runtime > (1 * fps);
+		is_fast = runtime > global.main.speed;
 		
 		var leader = party.members[0];
 

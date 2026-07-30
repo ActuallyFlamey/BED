@@ -1,5 +1,3 @@
-global.party = id;
-
 controllers = {
 	rpg: new RPGController(id)
 }

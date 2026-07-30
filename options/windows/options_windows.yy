@@ -11,7 +11,7 @@
   "option_windows_description_info":"DELTARUNE but better.",
   "option_windows_disable_sandbox":false,
   "option_windows_display_cursor":true,
-  "option_windows_display_name":"BetterEngineDELTARUNE",
+  "option_windows_display_name":"Better Engine for DELTARUNE",
   "option_windows_enable_steam":false,
   "option_windows_executable_name":"BED",
   "option_windows_icon":"${options_dir}/windows/icons/icon.ico",

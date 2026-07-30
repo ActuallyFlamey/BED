@@ -3,16 +3,19 @@
         "read": {
             "test": [
                 [
-                    "* Hey, thanks for interacting,\ndumbass!\n* You gonna do it again?",
-                    "* Cuz you probably shouldn't."
+                    "* This \\cyBetter     Engine\\cw for\n   \\cyDELTARUNE\\cw is\n      \\cyPissing\\cw me off.",
+                    "* I'm the     \\cyOriginal\n              ^1starwalker\\cw.",
+                    [
+                        "That's so \\cyoriginal\\cw!"
+                    ]
                 ],
                 [
-                    "* ...okay.",
-                    "* So you're just messing around."
+                    "* You. ^2Interacting again.",
+                    "* That ^1is also    \\cyPissing\\cw\n      me off."
                 ],
                 [
-                    "* HEY DUMBASS!\n* I TOLD YOU TO STOP!\n* GO AWAY!!!",
-                    "* No more portrait for you."
+                    "* I won't be your so-called \"Original\"\n\"Starwalker\" anymore.",
+                    "* Or  \\cymaybe\\cw,    I \\cywill\\cw.\n* But \\crnot that much\\cw."
                 ]
             ]
         }

@@ -1,0 +1,60 @@
+/// @desc Get the width of a character for a certain font.
+/// @param {String} char The character.
+/// @param {Asset.GMFont} font The font.
+/// @returns {Real} The character width.
+function get_char_width(char, font) {
+	var divider = 1;
+
+	if      (ord(char) <= 383)  divider = 1.5;
+	else if (ord(char) <= 1279) divider = 1;
+	else                        divider = 0.8;
+	
+	return max(font_get_size(font) / divider, string_width(char));
+}
+
+/// @desc Checks if a character is punctuation.
+/// @param {String} char The character to check.
+/// @returns {Bool} Whether the character is punctuation.
+function char_is_punctuation(char) {
+	return real_in_any_range(
+		ord(char),
+		[32, 47],
+		[58, 64],
+		[91, 96],
+		[123, 126]
+	)
+}
+
+/// @desc Gets the color based on a single-character code.
+/// @param {String} char The character code.
+/// @returns {Constant.Color} The color.
+function char_to_color(char) {
+	switch (char) {
+		case "w":
+			return c_white;
+		case "y":
+			return c_yellow;
+		case "r":
+			return c_red;
+	}
+}
+
+/// @desc Cleans text for display.
+/// @param {String} line The line to clean.
+/// @returns {String} The cleaned up line.
+function text_clean(line) {
+	var clean = line;
+
+	for (var i = string_length(clean); i > 0; i--) {
+		switch (string_char_at(clean, i)) {
+			case "^":
+				clean = string_delete(clean, i, 2);
+				break;
+			case "\\":
+				clean = string_delete(clean, i, 3);
+				break;
+		}
+	}
+
+	return clean;
+}
