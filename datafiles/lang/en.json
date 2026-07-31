@@ -4,7 +4,7 @@
             "test": {
                 "normal": [
                     [
-                        "* hallo \\creverypal\\cw !! ^1how are you,,",
+                        "* hallo @c[red]everypal@c[white] !! ^1how are you,,",
                         "* how are you !!!!!",
                         [
                             "Good?"
@@ -16,19 +16,21 @@
                     ],
                     [
                         "* yayy !! ^1keep interacting !!!!!",
-                        "* i will b so \\cyhappys\\cw\nand also mayb \\cggreen\\cw,,"
+                        "* i will b so @c[yellow]happys@c[white]\nand also mayb @c[green]green@c[white],,"
                     ]
                 ],
                 "alt": [
                     [
-                        "* where did that \\cymule\\cw go @a[snd_text_whip]@e[spr_text_emoji_eyes]@s[spr_npc_boingus_eyes]",
+                        "* where did that @c[yellow]mule@c[white] go @a[snd_text_whip]@e[spr_text_emoji_eyes]@s[spr_npc_boingus_eyes]",
                         [
-                            "To \\crfaggot\\cwland",
+                            "To @c[red]faggot@c[white]land",
                         ],
                         [
                             "Also how did you see through the wall",
-                            "* i am secretly gaster yippee"
-                        ]
+                            "* i am secretly @c[green]gaster@c[white] yippee"
+                        ],
+                        "* this message will progress in 5\nseconds...\n@w[15]* good job unless u skipped it",
+                        "* also u r starwalker now @s[spr_npc_originalstarwalker, obj_chara_kris]"
                     ]
                 ]
             }

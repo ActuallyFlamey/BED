@@ -12,7 +12,7 @@ function Message(_line, _portrait = noone, _minimsgs = []) constructor {
 /// @param {String} _line The message line to write.
 /// @param {Asset.GMSprite} _portrait [Optional] The portrait to display. Default is `noone`.
 /// @param {Array} _coords [Optional] The coordinates in the MiniMessage grid. Default is `[0, 0]`.
-function MiniMessage(_line, _portrait = noone, _coords = [0, 0],) constructor {
+function MiniMessage(_line, _portrait = noone, _coords = [0, 0]) constructor {
 	line = _line;
 	portrait = _portrait;
 	coords = _coords;

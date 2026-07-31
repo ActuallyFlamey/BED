@@ -25,23 +25,26 @@ function char_is_punctuation(char) {
 	)
 }
 
-/// @desc Gets the color based on a single-character code.
-/// @param {String} char The character code.
+/// @desc Gets a color from a string.
+/// @param {String} colstr The string to parse for a color.
 /// @returns {Constant.Color} The color.
-function char_to_color(char) {
-	switch (char) {
-		case "w":
-			return c_white;
-		case "y":
-			return c_yellow;
-		case "r":
-			return c_red;
-		case "g":
-			return c_lime;
-		case "b":
-			return c_blue;
-		case "x":
-			return c_black;
+function parse_color(colstr) {
+	switch (colstr) {
+		case "white": return c_white;
+		case "red": return c_red;
+		case "yellow": return c_yellow;
+		case "green": return c_lime;
+		case "aqua": return c_aqua;
+		case "blue": return c_blue;
+		case "purple": return c_purple;
+		case "fuchsia": return c_fuchsia;
+		case "black": return c_black;
+		default:
+			var red = string_copy(colstr, 1, 2);
+			var green = string_copy(colstr, 3, 2);
+			var blue = string_copy(colstr, 5, 2);
+			
+			return real("0x" + blue + green + red);
 	}
 }
 
@@ -55,8 +58,7 @@ function text_clean(line) {
 	while (i <= string_length(clean)) {
 		var currchar = string_char_at(clean, i);
 		
-		if      (currchar == "^")  clean = string_delete(clean, i, 2);
-		else if (currchar == "\\") clean = string_delete(clean, i, 3);
+		if      (currchar == "^") clean = string_delete(clean, i, 2);
 		else if (currchar == "@") {
 			var close_bracket = string_pos_ext("]", clean, i + 1);
 			
@@ -67,4 +69,47 @@ function text_clean(line) {
 	}
 
 	return clean;
+}
+
+/// @desc Checks a line for a command.
+/// @param {String} line The line to check.
+/// @param {Real} i The current character's index.
+/// @param {Function} callback The callback to run if found.
+/// @returns {Real} How many characters to skip.
+function check_command(line, i, callback) {
+	var advance = 0;
+
+	var currchar = string_char_at(line, i);
+	
+	var cmd = "";
+	var args = [];
+
+	switch (currchar) {
+		case "^":
+			cmd = "w";
+			array_push(args, string_pos(line, i + 1));
+			advance = 1;
+			break;
+		case "@":
+			var close_bracket = string_pos_ext("]", line, i + 1);
+				
+			if (close_bracket > 0) {
+				cmd = string_char_at(line, i + 1);
+				
+				var argstr = string_copy(line, i + 3, close_bracket - i - 3);
+				var argsplit = string_split(argstr, ", ");
+
+				array_copy(args, 0, argsplit, 0, array_length(argsplit));
+				
+				advance = close_bracket - i;
+			} else advance = 1;
+
+			break;
+	}
+	
+	if (cmd != "") {
+		method_call(callback, [cmd, args]);
+	}
+	
+	return advance;
 }

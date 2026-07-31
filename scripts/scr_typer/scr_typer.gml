@@ -3,7 +3,7 @@
 function Typer(_config = {}) constructor {
 	config = _config;
 
-	static set_sound = function (new_sound) { sound = new_sound; }
+	static set_sounds = function (new_sounds) { sounds = new_sounds; }
 	static set_font = function (new_font) { font = new_font; }
 	static set_speed = function (new_speed) { speed = new_speed; }
 	static set_effect = function (new_effect) { effect = new_effect; }
@@ -11,7 +11,7 @@ function Typer(_config = {}) constructor {
 	static set_pitch = function (new_pitch) { pitch = new_pitch; }
 	
 	static reset = function () {
-		sound = config[$ "sound"] ?? snd_text_generic;
+		sounds = config[$ "sounds"] ?? [snd_text_generic];
 		font = config[$ "font"] ?? global.fonts.main;
 		speed = config[$ "speed"] ?? 1;
 		effect = config[$ "effect"] ?? undefined;
@@ -24,7 +24,7 @@ function Typer(_config = {}) constructor {
 
 /// @desc Details a Typer configuration.
 function TyperConfig() constructor {
-	/// @type {Asset.GMSound} [Optional] The text sound to use. Default is `snd_text_generic`.
+	/// @type {Array} [Optional] The text sound to use. Default is `snd_text_generic`.
 	sound = undefined;
 	/// @type {Asset.GMFont} [Optional] The font to write in. Default is `global.main.font`.
 	font = undefined;

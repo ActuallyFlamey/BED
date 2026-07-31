@@ -33,9 +33,11 @@ var scale = 32 / font_get_size(speaker.data.typer.font);
 var raw = string_copy(curr.line, 1, floor(char));
 var display = text_clean(raw);
 
-var drawx = realtextx;
-var drawy = texty;
-var draw_col = speaker.data.typer.color;
+var draw = {
+	x: realtextx,
+	y: texty,
+	col: speaker.data.typer.color
+};
 
 var lineh = 54;
 
@@ -43,66 +45,51 @@ var clean_i = 1;
 for (var i = 1; i <= string_length(raw); i++) {
     var currchar = string_char_at(raw, i);
 	
-	if      (currchar == "^")  { i++; continue; }
-	else if (currchar == "\\") {
-		var cmd = string_char_at(raw, i + 1);
-					
+	var ctx = { text: id, draw, advance: 0 }
+	with (ctx) advance = check_command(raw, i, function (cmd, args) {
 		switch (cmd) {
 			case "c":
-				draw_col = char_to_color(string_char_at(raw, i + 2));
-				if (draw_col == c_white) draw_col = speaker.data.typer.color;
+				draw.col = parse_color(args[0]);
+				if (draw.col == c_white) draw.col = text.speaker.data.typer.color;
+				break;
+			case "e":
+				var spr = asset_get_index(args[0]);
+				
+				if (spr != -1) {
+					draw_sprite_args(
+						spr, 0,
+						draw.x, draw.y,
+						{ col: draw.col }
+					);
+					
+					draw.x += sprite_get_width(spr);
+				}
+				
 				break;
 		}
-			
-		i += 2;
-		continue;
-	}
-	else if (currchar == "@") {
-		var close_bracket = string_pos_ext("]", raw, i + 1);
-		
-		if (close_bracket > 0) {
-			var cmd = string_char_at(raw, i + 1);
-			
-			switch (cmd) {
-				case "e":
-					var name = string_copy(raw, i + 3, close_bracket - i - 3);
-					var spr = asset_get_index(name);
-				
-					if (spr != -1) {
-						draw_sprite_args(
-							spr, image_index / global.main.speed,
-							drawx, drawy,
-							{ col: draw_col }
-						);
-					
-						drawx += sprite_get_width(spr);
-					}
-					break;
-			}
-
-			i = close_bracket;
-			continue;
-		}
-	}
+	});
+	
+	i += ctx.advance;
+	if (ctx.advance > 0) continue;
 	
 	var charw = get_char_width(currchar, speaker.data.typer.font) * scale;
 	
 	if (currchar == "\n") {
-		drawx = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : charw * 2);
-		drawy += lineh;
+		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : charw * 2);
+		draw.y += lineh;
 
 		clean_i++;
 		continue;
 	}
 	
-	var upcol = global.dark ? c_white : draw_col;
-	draw_text_args(drawx, drawy, currchar, {
+	var upcol = global.dark ? c_white : draw.col;
+	draw_text_args(draw.x, draw.y, currchar, {
 		xscale: scale, yscale: scale,
 		ctl: upcol, ctr: upcol,
-		cbl: draw_col, cbr: draw_col
+		cbl: draw.col, cbr: draw.col
 	})
     
-    drawx += charw;
+    draw.x += charw;
 	clean_i++;
 }
 
@@ -165,41 +152,45 @@ if (char >= string_length(curr.line) && array_length(curr.minimsgs) != 0) {
             var ease_out = 1 - power(1 - locanim, 3);
             var slide_offset = (1 - ease_out) * 48;
 
-            var minidrawx = currx - cell.elemw;
+            var minidraw = {
+				x: currx - cell.elemw,
+				col: c_white
+			}
 
             if (cell.portw > 0) {
                 draw_sprite_args(
 					cell.msg.portrait, 0,
-					minidrawx + slide_offset, curry - cell.porth + 8,
+					minidraw.x + slide_offset, curry - cell.porth + 8,
 					{ alpha: locanim }
 				);
-                minidrawx += cell.portw + 16;
+                minidraw.x += cell.portw + 16;
             }
 
-            var minidraw_col = c_white;
             var chary = curry - string_height("A") - 4;
             var miniraw = cell.msg.line;
 
             for (var j = 1; j <= string_length(miniraw); j++) {
                 var currchar = string_char_at(miniraw, j);
                 
-                if (currchar == "\\") {
-                    if (string_char_at(miniraw, j + 1) == "c") {
-                        minidraw_col = char_to_color(string_char_at(miniraw, j + 2));
-                        if (minidraw_col == c_white) minidraw_col = speaker.data.typer.color;
-                    }
-                    j += 2;
-                    continue;
-                }
+                var ctx = { text: id, draw: minidraw, advance: 0 }
+				with (ctx) advance = check_command(miniraw, j, function (cmd, args) {
+					if (cmd == "c") {
+						draw.col = parse_color(args[0]);
+						if (draw.col == c_white) draw.col = text.speaker.data.typer.color;
+					}
+				});
+				
+				j += ctx.advance;
+				if (ctx.advance > 0) continue;
 
-                var upcol = global.dark ? c_white : minidraw_col;
-				draw_text_args(minidrawx + slide_offset, chary, currchar, {
+                var upcol = global.dark ? c_white : minidraw.col;
+				draw_text_args(minidraw.x + slide_offset, chary, currchar, {
 					ctl: upcol, ctr: upcol,
-					cbl: minidraw_col, cbr: minidraw_col,
+					cbl: minidraw.col, cbr: minidraw.col,
 					alpha: locanim
 				})
 
-                minidrawx += string_width(currchar);
+                minidraw.x += string_width(currchar);
             }
 
             currx -= (cell.elemw + 32);

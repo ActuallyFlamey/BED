@@ -37,6 +37,8 @@ function TestReadable() : Readable("read/test") constructor {
 					new MiniMessage(lines.alt[0][2][0], spr_text_susie_annoyed, [2, 1]),
 					new MiniMessage(lines.alt[0][2][1])
 				]),
+				new Message(lines.alt[0][3]),
+				new Message(lines.alt[0][4])
 			]
 		]
 	}

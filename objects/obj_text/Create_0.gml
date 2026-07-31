@@ -21,7 +21,7 @@ texty = starty + (box * 36);
 if (lock_movement)
 	global.movelock = true;
 	
-function next() {
+next = function () {
 	page++;
 	char = 0;
 	mini_anim = 0;
