@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"npc",
-    "path":"folders/sprites/character/npc.yy",
+    "name":"boingus",
+    "path":"folders/sprites/character/npc/boingus.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

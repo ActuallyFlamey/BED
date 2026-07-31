@@ -8,7 +8,13 @@ function Readable(_id) constructor {
 }
 
 function TestReadable() : Readable("read/test") constructor {
-	typer = global.typers.generic;
+	typer = new Typer({
+		sounds: [
+			snd_text_boingus_1,
+			snd_text_boingus_2,
+			snd_text_boingus_3
+		]
+	});
 	lines = get_line($"data/{readable_id}");
 
 	interactions = {

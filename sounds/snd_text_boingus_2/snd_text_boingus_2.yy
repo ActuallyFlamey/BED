@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_text_whip",
+  "%Name":"snd_text_boingus_2",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,17 +10,17 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.89399093,
+  "duration":0.4918821,
   "exportDir":"",
-  "name":"snd_text_whip",
+  "name":"snd_text_boingus_2",
   "parent":{
-    "name":"text",
-    "path":"folders/sounds/text.yy",
+    "name":"boingus",
+    "path":"folders/sounds/text/boingus.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_text_whip.wav",
+  "soundFile":"snd_text_boingus_2.wav",
   "volume":1.0,
 }
