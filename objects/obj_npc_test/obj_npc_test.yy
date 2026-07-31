@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_npc_trampledpenis",
-    "path":"sprites/spr_npc_trampledpenis/spr_npc_trampledpenis.yy",
+    "name":"spr_npc_boingus",
+    "path":"sprites/spr_npc_boingus/spr_npc_boingus.yy",
   },
   "spriteMaskId":null,
   "visible":true,

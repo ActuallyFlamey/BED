@@ -25,6 +25,29 @@ else if (char < textlen) {
 				case "\\":
 					char += 2;
 					exit;
+				case "@":
+					var close_bracket = string_pos_ext("]", curr.line, newfloor + 1);
+					
+					if (close_bracket > 0) {
+						var cmd = string_char_at(curr.line, newfloor + 1);
+						var name = string_copy(curr.line, newfloor + 3, close_bracket - newfloor - 3);
+						var asset = asset_get_index(name);
+						
+						if (asset != -1) {
+							switch (cmd) {
+								case "s":
+									speaker.sprite_index = asset;
+									break;
+								case "a":
+									audio_play_sound(asset, 20, false, global.main.volume.sfx / 100);
+									break;
+							}
+						}
+
+						char += close_bracket - newfloor;
+					} else char++;
+					
+					exit;
 			}
 
 			if (!char_is_punctuation(currchar))

@@ -50,16 +50,20 @@ function char_to_color(char) {
 /// @returns {String} The cleaned up line.
 function text_clean(line) {
 	var clean = line;
-
-	for (var i = string_length(clean); i > 0; i--) {
-		switch (string_char_at(clean, i)) {
-			case "^":
-				clean = string_delete(clean, i, 2);
-				break;
-			case "\\":
-				clean = string_delete(clean, i, 3);
-				break;
+	
+	var i = 1;
+	while (i <= string_length(clean)) {
+		var currchar = string_char_at(clean, i);
+		
+		if      (currchar == "^")  clean = string_delete(clean, i, 2);
+		else if (currchar == "\\") clean = string_delete(clean, i, 3);
+		else if (currchar == "@") {
+			var close_bracket = string_pos_ext("]", clean, i + 1);
+			
+			if (close_bracket > 0) clean = string_delete(clean, i, close_bracket - i + 1);
+			else i++;
 		}
+		else i++;
 	}
 
 	return clean;
