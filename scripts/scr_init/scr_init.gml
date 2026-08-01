@@ -117,16 +117,6 @@ global.fonts = {
 
 ini_close();
 
-ini_open("devoptions.ini");
-
-var displayw = get_save("Display", "Width");
-var displayh = get_save("Display", "Height");
-window_set_size(displayw, displayh);
-
-global.main.resolution = { w: displayw, h: displayh };
-
-ini_close();
-
 ini_open("controls.ini");
 
 global.controls = {
