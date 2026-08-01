@@ -3,7 +3,7 @@ function Readable(_id) constructor {
 	
 	typer = global.typers.generic;
 
-	lines = [];
+	lines = get_line($"data/{readable_id}");
 	interactions = {};
 }
 
@@ -15,7 +15,6 @@ function TestReadable() : Readable("read/test") constructor {
 			snd_text_boingus_3
 		]
 	});
-	lines = get_line($"data/{readable_id}");
 
 	interactions = {
 		normal: [
