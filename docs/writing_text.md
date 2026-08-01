@@ -2,17 +2,17 @@
 
 In **BED**, writing text on screen with a typewriter effect is handled by `obj_text`.
 
-However, you are advised to *not* spawn an instance of `obj_text` yourself, and use the `text_display` and `text_display_at` functions instead.
+However, you are advised *not* to spawn an instance of `obj_text` yourself, and use the `text_display` and `text_display_at` functions instead.
 
 The following document will explain the proper way to show dialogue.
 
 ## Basic NPCs and Readables
 
-Basic **NPC**s (who exist only to be interacted with) and **Readable**s (signs, objects with a text-based interaction), must be children of `obj_readable`.
+Basic **NPC**s (who exist only to be interacted with) and **Readable**s (signs, objects with a text-based interaction), must be children of `obj_readable`. **BED** treats them as the same thing.
 
 This is because `obj_readable` is **already set up** to run dialogue as nicely as you'd like it.
 
-If you have **not yet created** an **Object** for **your NPC or Readable**, learn how to do so here: [[[Hyperlink Blocked]]](https://deltarune.com/rarecats) (documentation not yet available)
+If you have **not yet created** an **Object** for **your NPC or Readable**, learn how to do so here: [[[Hyperlink Blocked]]](https://deltarune.com/rarecats) (documentation not yet available).
 
 ### Normal Interactions
 
@@ -100,7 +100,7 @@ To set a **wait timer** before the typewriter continues, which can be used for d
 - **Usage**: `@w[<mul>]`.
 - **Example**: `* Wait 5 seconds...\n@w[15]* You waited 5 seconds!\n* Or maybe you just skipped forward.`
 
-This command is **not executed** in case the Player skips the text using the **Cancel** or **Confirm** button.
+This command is **not executed** in case the Player skips the text using the **Cancel** or **Menu** button.
 
 This command is **not available** for **MiniMessage**s.
 
