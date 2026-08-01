@@ -99,6 +99,11 @@ global.main = {
 	lines: load_lines(lang),
 	
 	speed: game_get_speed(gamespeed_fps),
+	
+	resolution: {
+		w: display_get_width(),
+		h: display_get_height
+	},
 
 	volume: {
 		music: get_save("General", "MusicVolume"),

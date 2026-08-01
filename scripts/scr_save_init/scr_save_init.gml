@@ -8,6 +8,8 @@ function save_init() {
 	ini_write_if_not_exists("General", "MusicVolume", 100);
 	ini_write_if_not_exists("General", "SFXVolume", 100);
 	ini_write_if_not_exists("General", "AutoRun", 0);
+	
+	ini_close();
     
     ini_open("controls.ini");
     

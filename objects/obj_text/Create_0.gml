@@ -12,7 +12,7 @@ boxh = boxh == -1 ? 768 / (10 / 3) : boxh;
 
 var unset = x == -1 && y == -1;
 var ycalc = display_get_gui_height() - boxh - speaker.y;
-startx = unset ? margin : x;
+startx = unset ? (display_get_gui_width() - boxw) / 2 : x;
 starty = unset ? (box && ycalc >= 0 ? display_get_gui_height() - boxh - (margin / 2) : margin / 2) : y;
 
 textx = startx + (box * 40);
