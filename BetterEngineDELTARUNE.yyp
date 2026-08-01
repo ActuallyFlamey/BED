@@ -70,7 +70,6 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
-    {"$GMIncludedFile":"","%Name":"devoptions.ini","CopyToMask":-1,"filePath":"datafiles","name":"devoptions.ini","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"en.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"en.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"it.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"it.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"ja.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"ja.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
