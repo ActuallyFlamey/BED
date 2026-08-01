@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"spr_draw_utils",
+  "%Name":"scr_draw_utils",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"spr_draw_utils",
+  "name":"scr_draw_utils",
   "parent":{
     "name":"utils",
     "path":"folders/scripts/utils.yy",
