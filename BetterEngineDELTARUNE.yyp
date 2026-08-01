@@ -70,6 +70,7 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"devoptions.ini","CopyToMask":-1,"filePath":"datafiles","name":"devoptions.ini","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"en.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"en.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"it.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"it.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"ja.json","CopyToMask":-1,"filePath":"datafiles/lang","name":"ja.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
@@ -106,6 +107,7 @@
     {"id":{"name":"data_chara","path":"scripts/data_chara/data_chara.yy",},},
     {"id":{"name":"data_readable","path":"scripts/data_readable/data_readable.yy",},},
     {"id":{"name":"scr_btncheck","path":"scripts/scr_btncheck/scr_btncheck.yy",},},
+    {"id":{"name":"scr_draw_utils","path":"scripts/scr_draw_utils/scr_draw_utils.yy",},},
     {"id":{"name":"scr_gameplay_overworld","path":"scripts/scr_gameplay_overworld/scr_gameplay_overworld.yy",},},
     {"id":{"name":"scr_gameplay_rpg","path":"scripts/scr_gameplay_rpg/scr_gameplay_rpg.yy",},},
     {"id":{"name":"scr_gameplay","path":"scripts/scr_gameplay/scr_gameplay.yy",},},
@@ -120,7 +122,6 @@
     {"id":{"name":"scr_struct_utils","path":"scripts/scr_struct_utils/scr_struct_utils.yy",},},
     {"id":{"name":"scr_text_utils","path":"scripts/scr_text_utils/scr_text_utils.yy",},},
     {"id":{"name":"scr_typer","path":"scripts/scr_typer/scr_typer.yy",},},
-    {"id":{"name":"spr_draw_utils","path":"scripts/spr_draw_utils/spr_draw_utils.yy",},},
     {"id":{"name":"snd_sfx_whip","path":"sounds/snd_sfx_whip/snd_sfx_whip.yy",},},
     {"id":{"name":"snd_text_boingus_1","path":"sounds/snd_text_boingus_1/snd_text_boingus_1.yy",},},
     {"id":{"name":"snd_text_boingus_2","path":"sounds/snd_text_boingus_2/snd_text_boingus_2.yy",},},
