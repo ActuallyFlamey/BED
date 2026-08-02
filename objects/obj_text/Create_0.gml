@@ -25,6 +25,7 @@ next = function () {
 	page++;
 	char = 0;
 	mini_anim = 0;
+	wait_timer = 0;
 	
 	if (auto_next_timer != undefined)
 		auto_next_timer = timemul(auto_next_mul);
