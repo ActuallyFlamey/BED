@@ -30,10 +30,10 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 				return 90;
 			case "l":
 				return 180;
-			case "r":
-				return 0;
 			case "d":
 				return 270;
+			default:
+				return 0;
 		}
 	}
 	

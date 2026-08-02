@@ -29,9 +29,6 @@ function get_line(path, lines = global.main.lines) {
 	
 	var inner = lines[$ deconstructed_path[0]];
     
-    if (array_length(deconstructed_path) == 1) {
-        return inner;
-    } else {
-        return get_line(deconstructed_path[1], inner);
-    }
+    if   (array_length(deconstructed_path) == 1) return inner;
+    else                                         return get_line(deconstructed_path[1], inner);
 }
