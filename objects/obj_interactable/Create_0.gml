@@ -9,4 +9,11 @@ interact = function () {
 	interacted++;
 }
 
-interact_alt = function (alt) { return false; }
+interact_alt = function (alt) {
+	if (alt == -1) return false;
+	
+	text_display(data.interactions.alt[alt], text_args);
+	
+	next_alt = -1;
+	return true;
+}

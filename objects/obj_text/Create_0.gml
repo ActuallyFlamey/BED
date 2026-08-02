@@ -3,7 +3,7 @@ char = 0;
 mini_anim = 0;
 
 wait_timer = 0;
-auto_next_timer = auto_next_secs != -1 ? auto_next_secs * global.main.speed : undefined;
+auto_next_timer = auto_next_secs != -1 ? timemul(auto_next_secs) : undefined;
 
 margin = 28;
 
@@ -27,7 +27,7 @@ next = function () {
 	mini_anim = 0;
 	
 	if (auto_next_timer != undefined)
-		auto_next_timer = auto_next_mul * global.main.speed;
+		auto_next_timer = timemul(auto_next_mul);
 	
 	textx = startx + (box * 40);
 	
@@ -39,7 +39,7 @@ run_command = function (cmd, args, instant) {
 	switch (cmd) {
 		case "w":
 			if (!instant)
-				wait_timer = real(args[0]) * global.main.speed / 5;
+				wait_timer = timemul(real(args[0])) / 5;
 			break;
 		case "s":
 			var spr = asset_get_index(args[0]);

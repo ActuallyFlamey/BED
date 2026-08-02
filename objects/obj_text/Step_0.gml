@@ -12,7 +12,7 @@ if (skippable && bigskip) {
 else if (char < textlen) {
 	if (wait_timer <= 0) {
 		var oldfloor = floor(char);
-		char += 30 * speaker.data.typer.speed / global.main.speed;
+		char += timediv(30) * speaker.data.typer.speed;
 		var newfloor = floor(char);
 
 		if (newfloor > oldfloor) {

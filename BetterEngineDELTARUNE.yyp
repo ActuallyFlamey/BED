@@ -121,6 +121,7 @@
     {"id":{"name":"scr_sound_utils","path":"scripts/scr_sound_utils/scr_sound_utils.yy",},},
     {"id":{"name":"scr_struct_utils","path":"scripts/scr_struct_utils/scr_struct_utils.yy",},},
     {"id":{"name":"scr_text_utils","path":"scripts/scr_text_utils/scr_text_utils.yy",},},
+    {"id":{"name":"scr_time_utils","path":"scripts/scr_time_utils/scr_time_utils.yy",},},
     {"id":{"name":"scr_typer","path":"scripts/scr_typer/scr_typer.yy",},},
     {"id":{"name":"snd_sfx_whip","path":"sounds/snd_sfx_whip/snd_sfx_whip.yy",},},
     {"id":{"name":"snd_text_boingus_1","path":"sounds/snd_text_boingus_1/snd_text_boingus_1.yy",},},

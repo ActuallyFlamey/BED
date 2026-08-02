@@ -2,7 +2,7 @@ var curr = messages[page];
 
 if (box) {
 	var size = sprite_get_width(spr_utility_dw_textbox); // same for either
- 	var angspeed = 4 * image_index / global.main.speed;
+ 	var angspeed = timediv(4) * image_index;
 	
 	draw_sprite_ext(
 		global.dark ? spr_utility_dw_textbox : spr_utility_lw_textbox,
@@ -18,7 +18,7 @@ var realtextx = textx;
 if (curr.portrait) {
 	draw_sprite_args(
 		curr.portrait,
-		speaker.data.typer.speed * image_index / global.main.speed,
+		timediv(speaker.data.typer.speed) * image_index,
 		textx + 12, texty,
 		{ xscale: 3, yscale: 3 }
 	);
@@ -94,7 +94,7 @@ for (var i = 1; i <= string_length(raw); i++) {
 }
 
 if (char >= string_length(curr.line) && array_length(curr.minimsgs) != 0) {
-    mini_anim += 5 / global.main.speed;
+    mini_anim += timediv(5);
 
     draw_set_font(global.fonts.main_small);
 
