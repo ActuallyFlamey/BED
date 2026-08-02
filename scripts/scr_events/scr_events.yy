@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_events",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_events",
+  "parent":{
+    "name":"misc",
+    "path":"folders/scripts/misc.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -2,7 +2,7 @@
   "$GMProject":"v1",
   "%Name":"BetterEngineDELTARUNE",
   "AudioGroups":[
-    {"$GMAudioGroup":"","%Name":"audiogroup_default","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -107,6 +107,7 @@
     {"id":{"name":"data_readable","path":"scripts/data_readable/data_readable.yy",},},
     {"id":{"name":"scr_btncheck","path":"scripts/scr_btncheck/scr_btncheck.yy",},},
     {"id":{"name":"scr_draw_utils","path":"scripts/scr_draw_utils/scr_draw_utils.yy",},},
+    {"id":{"name":"scr_events","path":"scripts/scr_events/scr_events.yy",},},
     {"id":{"name":"scr_gameplay_overworld","path":"scripts/scr_gameplay_overworld/scr_gameplay_overworld.yy",},},
     {"id":{"name":"scr_gameplay_rpg","path":"scripts/scr_gameplay_rpg/scr_gameplay_rpg.yy",},},
     {"id":{"name":"scr_gameplay","path":"scripts/scr_gameplay/scr_gameplay.yy",},},
