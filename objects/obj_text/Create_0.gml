@@ -3,7 +3,7 @@ char = 0;
 mini_anim = 0;
 
 wait_timer = 0;
-auto_next_timer = auto_next_secs != -1 ? timemul(auto_next_secs) : undefined;
+auto_next_timer = auto_next_ms != -1 ? timemul(auto_next_ms) / 1000 : undefined;
 
 margin = 28;
 
@@ -28,7 +28,7 @@ next = function () {
 	wait_timer = 0;
 	
 	if (auto_next_timer != undefined)
-		auto_next_timer = timemul(auto_next_mul);
+		auto_next_timer = timemul(auto_next_ms) / 1000;
 	
 	textx = startx + (box * 40);
 	
