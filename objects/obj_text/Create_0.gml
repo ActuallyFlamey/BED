@@ -5,15 +5,7 @@ mini_anim = 0;
 wait_timer = 0;
 auto_next_timer = auto_next_ms != -1 ? timemul(auto_next_ms) / 1000 : undefined;
 
-margin = 28;
-
-boxw = boxw == -1 ? 1024 - (margin * 2) : boxw;
-boxh = boxh == -1 ? 768 / (10 / 3) : boxh;
-
-var unset = x == -1 && y == -1;
-var ycalc = display_get_gui_height() - boxh - speaker.y;
-startx = unset ? (display_get_gui_width() - boxw) / 2 : x;
-starty = unset ? (box && ycalc >= 0 ? display_get_gui_height() - boxh - (margin / 2) : margin / 2) : y;
+setup_box(id);
 
 textx = startx + (box * 40);
 texty = starty + (box * 36);
@@ -46,7 +38,7 @@ run_command = function (cmd, args, instant) {
 			var spr = asset_get_index(args[0]);
 			
 			if (spr != -1) {
-				var tgt = speaker;
+				var tgt = global.speaker;
 				
 				if (array_length(args) > 1) {
 					var finder = instance_find(asset_get_index(args[1]), 0);

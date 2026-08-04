@@ -12,7 +12,7 @@ function draw_text_args(x, y, string, args = {}) {
 		args[$ "xscale"] ?? 1, args[$ "yscale"] ?? 1,
 		args[$ "angle"] ?? 0,
 		args[$ "ctl"] ?? c_white, args[$ "ctr"] ?? c_white,
-		args[$ "cbl"] ?? c_white, args[$ "cbr"] ?? c_white,
+		args[$ "cbr"] ?? c_white, args[$ "cbl"] ?? c_white,
 		args[$ "alpha"] ?? 1
 	);
 }
@@ -36,38 +36,23 @@ function draw_sprite_args(sprite, subimg, x, y, args = {}) {
 
 /// @desc draw_text_args Arguments
 function DrawTextArgs() constructor {
-	/// @type {Real}
 	sep = undefined;
-	/// @type {Real}
 	w = undefined;
-	/// @type {Real}
 	xscale = undefined;
-	/// @type {Real}
 	yscale = undefined;
-	/// @type {Real}
 	angle = undefined;
-	/// @type {Constant.Color}
 	ctl = undefined;
-	/// @type {Constant.Color}
 	ctr = undefined;
-	/// @type {Constant.Color}
-	cbl = undefined;
-	/// @type {Constant.Color}
 	cbr = undefined;
-	/// @type {Real}
+	cbl = undefined;
 	alpha = undefined;
 }
 
 /// @desc draw_sprite_args Arguments
 function DrawSpriteArgs() constructor {
-	/// @type {Real}
 	xscale = undefined;
-	/// @type {Real}
 	yscale = undefined;
-	/// @type {Real}
 	rot = undefined;
-	/// @type {Constant.Color}
 	col = undefined;
-	/// @type {Real}
 	alpha = undefined;
 }
