@@ -18,10 +18,10 @@ function get_char_width(char, font) {
 function char_is_punctuation(char) {
 	return real_in_any_range(
 		ord(char),
-		[32, 47],
-		[58, 64],
-		[91, 96],
-		[123, 126]
+		tuple(32, 47),
+		tuple(58, 64),
+		tuple(91, 96),
+		tuple(123, 126)
 	)
 }
 

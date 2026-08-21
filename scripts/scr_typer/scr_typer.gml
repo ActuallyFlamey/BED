@@ -23,18 +23,18 @@ function Typer(_config = {}) constructor {
 }
 
 /// @desc Details a Typer configuration.
+/// @param {Array} sound [Optional] The text sound to use. Default is `snd_text_generic`.
+/// @param {Asset.GMFont} font [Optional] The font to write in. Default is `global.main.font`.
+/// @param {Real} speed [Optional] The typing speed. Default is `1`.
+/// @param {Function} effect [Optional] Special text effect.
+/// @param {Constant.Color} color [Optional] Default typing color. Default is `c_white`.
+/// @param {Real} pitch [Optional] Text sound pitch. Default is `1`.
 function TyperConfig() constructor {
-	/// @type {Array} [Optional] The text sound to use. Default is `snd_text_generic`.
 	sound = undefined;
-	/// @type {Asset.GMFont} [Optional] The font to write in. Default is `global.main.font`.
 	font = undefined;
-	/// @type {Real} [Optional] The typing speed. Default is `1`. 
 	speed = undefined;
-	/// @type {Function} [Optional] Special text effect.
 	effect = undefined;
-	/// @type {Constant.Color} [Optional] Default typing color. Default is `c_white`.
 	color = undefined;
-	/// @type {Real} [Optional] Text sound pitch. Default is `1`.
 	pitch = undefined;
 }
 

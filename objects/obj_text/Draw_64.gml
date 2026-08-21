@@ -1,24 +1,15 @@
 var curr = messages[page];
 
-if (box) {
-	var size = sprite_get_width(spr_utility_dw_textbox); // same for either
- 	var angspeed = timediv(4) * image_index;
-	
-	draw_sprite_ext(
-		global.dark ? spr_utility_dw_textbox : spr_utility_lw_textbox,
-		angspeed,
-		startx, starty,
-		boxw / size, boxh / size,
-		0, c_white, 1
-	);
-}
+if (is_instanceof(curr, ChoiceMessage)) exit;
+
+draw_box(id);
 
 var realtextx = textx;
 
 if (curr.portrait) {
 	draw_sprite_args(
 		curr.portrait,
-		timediv(speaker.data.typer.speed) * image_index,
+		timediv(global.speaker.data.typer.speed) * image_index,
 		textx + 12, texty,
 		{ xscale: 3, yscale: 3 }
 	);
@@ -26,9 +17,7 @@ if (curr.portrait) {
 	realtextx += (3 * sprite_get_width(curr.portrait)) + 36;
 }
 
-draw_set_font(speaker.data.typer.font);
-
-var scale = 32 / font_get_size(speaker.data.typer.font);
+draw_set_font(global.speaker.data.typer.font);
 
 var raw = string_copy(curr.line, 1, floor(char));
 var display = text_clean(raw);
@@ -36,7 +25,7 @@ var display = text_clean(raw);
 var draw = {
 	x: realtextx,
 	y: texty,
-	col: speaker.data.typer.color
+	col: global.speaker.data.typer.color
 };
 
 var lineh = 54;
@@ -45,12 +34,12 @@ var clean_i = 1;
 for (var i = 1; i <= string_length(raw); i++) {
     var currchar = string_char_at(raw, i);
 	
-	var ctx = { text: id, draw, advance: 0 }
+	var ctx = { draw, advance: 0 }
 	with (ctx) advance = check_command(raw, i, function (cmd, args) {
 		switch (cmd) {
 			case "c":
 				draw.col = parse_color(args[0]);
-				if (draw.col == c_white) draw.col = text.speaker.data.typer.color;
+				if (draw.col == c_white) draw.col = global.speaker.data.typer.color;
 				break;
 			case "e":
 				var spr = asset_get_index(args[0]);
@@ -72,7 +61,7 @@ for (var i = 1; i <= string_length(raw); i++) {
 	i += ctx.advance;
 	if (ctx.advance > 0) continue;
 	
-	var charw = get_char_width(currchar, speaker.data.typer.font) * scale;
+	var charw = get_char_width(currchar, global.speaker.data.typer.font);
 	
 	if (currchar == "\n") {
 		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : charw * 2);
@@ -84,7 +73,6 @@ for (var i = 1; i <= string_length(raw); i++) {
 	
 	var upcol = global.dark ? c_white : draw.col;
 	draw_text_args(draw.x, draw.y, currchar, {
-		xscale: scale, yscale: scale,
 		ctl: upcol, ctr: upcol,
 		cbl: draw.col, cbr: draw.col
 	})
@@ -104,9 +92,9 @@ if (char >= string_length(curr.line) && array_length(curr.minimsgs) != 0) {
     for (var i = 0; i < array_length(curr.minimsgs); i++) {
         var msg = curr.minimsgs[i];
 
-        while (array_length(grid) <= msg.coords[1]) array_push(grid, []);
-        var row = grid[msg.coords[1]];
-        var gx = msg.coords[0];
+        while (array_length(grid) <= msg.coords.get(1)) array_push(grid, []);
+        var row = grid[msg.coords.get(1)];
+        var gx = msg.coords.get(0);
 
         while (gx < array_length(row) && row[gx] != undefined) {
             gx++;
@@ -172,11 +160,11 @@ if (char >= string_length(curr.line) && array_length(curr.minimsgs) != 0) {
             for (var j = 1; j <= string_length(miniraw); j++) {
                 var currchar = string_char_at(miniraw, j);
                 
-                var ctx = { text: id, draw: minidraw, advance: 0 }
+                var ctx = { draw: minidraw, advance: 0 }
 				with (ctx) advance = check_command(miniraw, j, function (cmd, args) {
 					if (cmd == "c") {
 						draw.col = parse_color(args[0]);
-						if (draw.col == c_white) draw.col = text.speaker.data.typer.color;
+						if (draw.col == c_white) draw.col = global.speaker.data.typer.color;
 					}
 				});
 				

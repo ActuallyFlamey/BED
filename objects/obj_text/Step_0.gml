@@ -1,4 +1,10 @@
 var curr = messages[page];
+
+if (is_instanceof(curr, ChoiceMessage)) {
+	choice_display(curr.choices, tuple(1, 1));
+	exit;
+}
+
 var textlen = string_length(curr.line);
 
 var cont = btncheck_pressed("confirm");
@@ -12,7 +18,7 @@ if (skippable && bigskip) {
 else if (char < textlen) {
 	if (wait_timer <= 0) {
 		var oldfloor = floor(char);
-		char += timediv(30) * speaker.data.typer.speed;
+		char += timediv(30) * global.speaker.data.typer.speed;
 		var newfloor = floor(char);
 
 		if (newfloor > oldfloor) {
@@ -27,7 +33,7 @@ else if (char < textlen) {
 			if (ctx.advance > 0) exit;
 
 			if (!char_is_punctuation(currchar))
-				text_sound(speaker.data.typer);
+				text_sound(global.speaker.data.typer);
 		}
 	} else wait_timer--;
 

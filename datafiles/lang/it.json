@@ -17,13 +17,20 @@
                     [
                         "* yayy !! ^1continua a interagire !!!!!",
                         "* ne sarò molto @c[yellow]feliciosa@c[white]\ne anche un po' @c[green]verde@c[white],,"
+                    ],
+                    [
+                        "* interagirai ancora,,",
+                        {
+                            "choices": ["Sì", "No"],
+                            "responses": ["* evviva !!", "* oh peccato,"]
+                        }
                     ]
                 ],
                 "alt": [
                     [
                         "* dov è andata quella @c[yellow]mula@c[white] @a[snd_sfx_whip]@e[spr_text_emoji_eyes]@s[spr_npc_boingus_eyes]",
                         [
-                            "A @c[red]frocio@c[white]landia",
+                            "A @c[red]casa sua@c[white]",
                         ],
                         [
                             "Aspè come hai fatto a vedere attraverso il muro",

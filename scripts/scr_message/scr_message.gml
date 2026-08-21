@@ -11,11 +11,17 @@ function Message(_line, _portrait = noone, _minimsgs = []) constructor {
 /// @desc Tiny message data.
 /// @param {String} _line The message line to write.
 /// @param {Asset.GMSprite} _portrait [Optional] The portrait to display. Default is `noone`.
-/// @param {Array} _coords [Optional] The coordinates in the MiniMessage grid. Default is `[0, 0]`.
-function MiniMessage(_line, _portrait = noone, _coords = [0, 0]) constructor {
+/// @param {Struct.Tuple} _coords [Optional] The coordinates in the MiniMessage grid. Default is `(0, 0)`.
+function MiniMessage(_line, _portrait = noone, _coords = tuple(0, 0)) constructor {
 	line = _line;
 	portrait = _portrait;
 	coords = _coords;
+}
+
+/// @desc Choicemaker message data.
+/// @param {Array} choices The available choices.
+function ChoiceMessage(_choices) constructor {
+	choices = _choices;
 }
 
 /// @desc Creates a textbox and displays a series of messages.
@@ -31,8 +37,7 @@ function text_display(messages, args = {}) {
 /// @param {Real} y The Y position to draw the text at.
 /// @param {Struct} args [Optional] Additional arguments for the textbox.
 function text_display_at(messages, x, y, args = {}) {
-	if (instance_exists(obj_text))
-		instance_destroy(obj_text);
+	instance_destroy_if_exists(obj_text, obj_choice);
 		
 	args.messages = messages;
 	

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_types",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_types",
+  "parent":{
+    "name":"misc",
+    "path":"folders/scripts/misc.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

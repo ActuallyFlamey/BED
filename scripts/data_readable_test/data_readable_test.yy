@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_readable_test",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_readable_test",
+  "parent":{
+    "name":"readable",
+    "path":"folders/data/readable.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
