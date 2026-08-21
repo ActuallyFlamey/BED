@@ -3,7 +3,6 @@ pos = tuple(startpos.get(0), startpos.get(1));
 
 hgap = hgap == -1 ? 256 : hgap;
 soul_margin = soul_centered ? 0 : 62;
-lineh = 54;
 
 soul_anim = { x: 0, y: 0, ready: false };
 
@@ -39,12 +38,32 @@ populate_map = function () {
 }
 
 update_layout = function () {
-	var cols = array_length(map[0]);
+	var rmin = -1;
+	var rmax = -1;
+	var cmin = -1;
+	var cmax = -1;
+	
+	for (var r = 0; r < array_length(map); r++) {
+		for (var c = 0; c < array_length(map[r]); c++) {
+			if (map[r][c].value % 2 == 0) continue;
+			
+			if (rmin == -1 || r < rmin) rmin = r;
+			if (r > rmax) rmax = r;
+			if (cmin == -1 || c < cmin) cmin = c;
+			if (c > cmax) cmax = c;
+		}
+	}
+	
+	var rows = rmax - rmin + 1;
+	var cols = cmax - cmin + 1;
 	var mid = (cols - 1) / 2;
 	
 	var maxw = 0;
-	for (var i = 0; i < array_length(choices); i++)
-		maxw = max(maxw, string_width(text_clean(choices[i].line)));
+	for (var i = 0; i < array_length(choices); i++) {
+		var widths = row_widths(choices[i].line);
+		for (var j = 0; j < array_length(widths); j++)
+			maxw = max(maxw, widths[j]);
+	}
 	
 	var hw = maxw / 2;
 	var leftoff = mid * hgap + hw + (soul_centered ? 0 : soul_margin / 2);
@@ -60,17 +79,55 @@ update_layout = function () {
 		}
 	}
 	
+	lineheight = string_height("A");
+	rowgap = 14;
+	rowspace = lineheight + rowgap;
+	
+	var gridh = rows * lineheight + (rows - 1) * rowgap;
+	var leading = (lineheight - font_get_size(global.fonts.main)) / 2;
+	
 	gridcx = centerx;
-	gridy = box ? starty + margin : y;
+	gridy = box ? starty + (boxh - gridh) / 2 - leading : y;
+	gridr0 = rmin;
+	gridc0 = cmin;
+	gridcols = cols;
 }
 
 col_center = function (c) {
-	return gridcx + (c - (array_length(map[0]) - 1) / 2) * hgap;
+	return gridcx + (c - gridc0 - (gridcols - 1) / 2) * hgap;
+}
+
+row_widths = function (line) {
+	var widths = [];
+	var w = 0;
+	
+	for (var i = 1; i <= string_length(line); i++) {
+		var currchar = string_char_at(line, i);
+		
+		if (currchar == "\n") {
+			array_push(widths, w);
+			w = 0;
+			continue;
+		}
+		
+		var ctx = { advance: 0 }
+		with (ctx) advance = check_command(line, i, function () { });
+		
+		i += ctx.advance;
+		if (ctx.advance > 0) continue;
+		
+		w += string_width(currchar);
+	}
+	
+	array_push(widths, w);
+	return widths;
 }
 
 find_closest = function (row, col) {
 	var r = row.get(0);
 	var c = col.get(0);
+	var rowmod = row.get(1);
+	var colmod = col.get(1);
 	
 	var target = map[r][c];
 	if (target.value % 2 == 1) return target;
@@ -86,7 +143,7 @@ find_closest = function (row, col) {
 		var cell = map[r][i];
 		if (cell.value % 2 == 0) continue;
 		
-		var dist = abs(i - c);
+		var dist = abs(i - c) - (colmod != 0 ? 0.5 : 0);
 		if (closest == undefined || dist < closestdist) {
 			closest = cell;
 			closestdist = dist;
@@ -98,7 +155,7 @@ find_closest = function (row, col) {
 		var cell = map[i][c];
 		if (cell.value % 2 == 0) continue;
 		
-		var dist = abs(i - r);
+		var dist = abs(i - r) - (rowmod != 0 ? 0.5 : 0);
 		if (closest == undefined || dist < closestdist) {
 			closest = cell;
 			closestdist = dist;
@@ -123,8 +180,8 @@ pos_change = function (rowmod, colmod) {
 	pos = choice.data.coords;
 }
 
-select = function (pos) {
-	var sel = map[pos.get(0)][pos.get(1)];
+select = function (p) {
+	var sel = map[p.get(0)][p.get(1)];
 	
 	if (sel.value % 2 == 0) return;
 

@@ -11,26 +11,9 @@ function TestReadable() : Readable("read/test") constructor {
 		normal: [
 			[
 				new Message(lines.normal[0][0]),
-				new Message(lines.normal[0][1], noone, [
-					new MiniMessage(lines.normal[0][2][0], spr_text_susie_annoyed)
+				new Message(lines.normal[0][1].main, noone, [
+					new MiniMessage(lines.normal[0][1].mini[0], spr_text_susie_annoyed)
 				]),
-				new ChoiceMessage([
-					new Choice("Test1", tuple(1, 0), function () {
-						text_display([
-							new Message("* Chose Test1!")
-						])
-					}),
-					new Choice("Test2", tuple(1, 2), function () {
-						text_display([
-							new Message("* Chose Test2!")
-						])
-					}),
-					new Choice("Test3", tuple(0, 1), function () {
-						text_display([
-							new Message("* Chose Test3!")
-						])
-					})
-				])
 			],
 			[
 				new Message(lines.normal[1][0]),
@@ -39,19 +22,34 @@ function TestReadable() : Readable("read/test") constructor {
 			[
 				new Message(lines.normal[2][0]),
 				new Message(lines.normal[2][1])
+			],
+			[
+				new Message(lines.normal[3][0]),
+				new ChoiceMessage([
+					new Choice(lines.normal[3][1].choices[0], tuple(1, 0), function () {
+						text_display([
+							new Message(lines.normal[3][1].responses[0])
+						])
+					}),
+					new Choice(lines.normal[3][1].choices[1], tuple(1, 2), function () {
+						text_display([
+							new Message(lines.normal[3][1].responses[1])
+						])
+					})
+				])
 			]
 		],
 		alt: [
 			[
-				new Message(lines.alt[0][0], noone, [
-					new MiniMessage(lines.alt[0][1][0], spr_text_susie_excited),
+				new Message(lines.alt[0][0].main, noone, [
+					new MiniMessage(lines.alt[0][0].mini[0], spr_text_susie_excited),
 				]),
 				new Message("", noone, [
-					new MiniMessage(lines.alt[0][2][0], spr_text_susie_annoyed, tuple(2, 1)),
-					new MiniMessage(lines.alt[0][2][1])
+					new MiniMessage(lines.alt[0][1].mini[0], spr_text_susie_annoyed, tuple(2, 1)),
+					new MiniMessage(lines.alt[0][1].mini[1])
 				]),
-				new Message(lines.alt[0][3]),
-				new Message(lines.alt[0][4])
+				new Message(lines.alt[0][2]),
+				new Message(lines.alt[0][3])
 			]
 		]
 	}
