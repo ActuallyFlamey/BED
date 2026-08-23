@@ -1,0 +1,1 @@
+instance_create_depth(6, 6, -1000, obj_ui_quit);
