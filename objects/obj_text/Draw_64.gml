@@ -72,6 +72,19 @@ for (var i = 1; i <= string_length(raw); i++) {
 	}
 	
 	var upcol = global.dark ? c_white : draw.col;
+	
+	if (global.dark) {
+		var backupcol = draw.col == c_white ? c_dkgrey : upcol;
+		var backdowncol = draw.col == c_white ? c_navy : draw.col;
+		var backalpha = draw.col == c_white ? 1 : 0.3;
+
+		draw_text_args(draw.x + 1, draw.y + 1, currchar, {
+			ctl: backupcol, ctr: backupcol,
+			cbl: backdowncol, cbr: backdowncol,
+			alpha: backalpha
+		});
+	}
+
 	draw_text_args(draw.x, draw.y, currchar, {
 		ctl: upcol, ctr: upcol,
 		cbl: draw.col, cbr: draw.col
