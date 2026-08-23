@@ -12,6 +12,7 @@ interact = function () {
 interact_alt = function (alt) {
 	if (alt == -1) return false;
 	
+	global.speaker = id;
 	text_display(data.interactions.alt[alt], text_args);
 	
 	next_alt = -1;

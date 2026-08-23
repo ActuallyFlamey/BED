@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_interaction",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_interaction",
+  "parent":{
+    "name":"gameplay",
+    "path":"folders/scripts/gameplay.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

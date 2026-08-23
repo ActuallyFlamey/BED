@@ -3,6 +3,12 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 	is_fast = false;
 	runtime = 0;
 	
+	collisions = [
+		new SolidCollider(obj_depth)
+	]
+	
+	interactor = new Interactor(obj_interactable);
+	
 	static movement_formula = function (mov) { return mov * (60 / global.main.speed) * global.speed_mul.rpg * speed_mul(); }
 	static speed_mul = function () { return 1 + (run ? 2 : 0) + (is_fast ? 0.5 : 0); }
 	
@@ -18,8 +24,6 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 			chara.image_speed = 0;
 			chara.image_index = 0;
 		}
-		
-		chara.depth = -chara.y;
 	}
 	
 	static get_facing_direction = function () {
@@ -38,24 +42,8 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 	}
 	
 	static check_interaction = function (chara) {
-		if (btncheck_pressed("confirm")) {
-			var dir = get_facing_direction();
-			var dist = 64;
-			
-			var checkx = chara.x - 12 + lengthdir_x(dist, dir);
-			var checky = chara.y - 12 + lengthdir_y(dist, dir);
-			var checkpad = 20;
-			
-			var interactable = collision_rectangle(
-				checkx - checkpad, checky - checkpad,
-				checkx + checkpad, checky + checkpad,
-				obj_interactable,
-				false, true
-			);
-			
-			if (interactable != noone) 
-				interactable.interact();
-		}
+		if (btncheck_pressed("confirm"))
+			interactor.try_interact(chara, get_facing_direction());
 	}
 	
 	static step = function () {
@@ -85,9 +73,12 @@ function RPGController(_party) : OverworldController(_party, GAMEPLAY_MODE.RPG) 
 				movy = movement_formula(inputy);
 			
 				set_sprites(leader);
-			
-				for (var i = 0; i < array_length(party.collisions); i++)
-					check_collisions(leader, party.collisions[i].object, party.collisions[i].callback);
+				
+				var motion = { movx, movy };
+				for (var i = 0; i < array_length(collisions); i++)
+					collisions[i].resolve(leader, motion);
+				movx = motion.movx;
+				movy = motion.movy;
 			
 				leader.x += movx;
 				leader.y += movy;

@@ -12,8 +12,8 @@
     "path":"folders/objects/collider.yy",
   },
   "parentObjectId":{
-    "name":"obj_solid",
-    "path":"objects/obj_solid/obj_solid.yy",
+    "name":"obj_depth",
+    "path":"objects/obj_depth/obj_depth.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

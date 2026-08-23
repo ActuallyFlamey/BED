@@ -33,7 +33,7 @@
   "properties":[],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
-  "solid":false,
+  "solid":true,
   "spriteId":{
     "name":"spr_npc_boingus",
     "path":"sprites/spr_npc_boingus/spr_npc_boingus.yy",

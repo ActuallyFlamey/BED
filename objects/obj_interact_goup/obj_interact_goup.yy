@@ -32,7 +32,7 @@
   "properties":[],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
-  "solid":false,
+  "solid":true,
   "spriteId":{
     "name":"spr_chara_dw_noelle_rpg_normal_d",
     "path":"sprites/spr_chara_dw_noelle_rpg_normal_d/spr_chara_dw_noelle_rpg_normal_d.yy",
