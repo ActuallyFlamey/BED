@@ -1,15 +1,13 @@
+#macro TEXT_GRID (1 / 1.5)
+
 /// @desc Get the width of a character for a certain font.
+///      The font must already be set as the current draw font.
 /// @param {String} char The character.
 /// @param {Asset.GMFont} font The font.
+/// @param {Real} grid [Optional] Minimum character width as a fraction of the font size. Default is `TEXT_GRID`. Use 0 for natural spacing.
 /// @returns {Real} The character width.
-function get_char_width(char, font) {
-	var divider = 1;
-
-	if      (ord(char) <= 383)  divider = 1.5;
-	else if (ord(char) <= 1279) divider = 1;
-	else                        divider = 0.8;
-	
-	return max(font_get_size(font) / divider, string_width(char));
+function get_char_width(char, font, grid = TEXT_GRID) {
+	return max(string_width(char), font_get_size(font) * grid);
 }
 
 /// @desc Checks if a character is punctuation.

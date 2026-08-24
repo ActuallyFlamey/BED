@@ -61,10 +61,13 @@ for (var i = 1; i <= string_length(raw); i++) {
 	i += ctx.advance;
 	if (ctx.advance > 0) continue;
 	
-	var charw = get_char_width(currchar, global.speaker.data.typer.font);
-	
+	var font = global.speaker.data.typer.font;
+	var grid = global.speaker.data.typer.grid;
+
+	var charw = get_char_width(currchar, font, grid);
+
 	if (currchar == "\n") {
-		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : charw * 2);
+		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : get_char_width("* ", font, grid));
 		draw.y += lineh;
 
 		clean_i++;

@@ -16,7 +16,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":36,
+  "height":216,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"dbf90273-e83e-4029-b691-7d0406bc8cff","blendMode":0,"displayName":"default","isLocked":false,"name":"dbf90273-e83e-4029-b691-7d0406bc8cff","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -75,8 +75,8 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":18,
-    "yorigin":36,
+    "xorigin":111,
+    "yorigin":216,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":37,
+  "width":222,
 }
