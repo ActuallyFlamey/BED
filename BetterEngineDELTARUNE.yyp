@@ -108,6 +108,8 @@
     {"id":{"name":"obj_readable","path":"objects/obj_readable/obj_readable.yy",},},
     {"id":{"name":"obj_solid","path":"objects/obj_solid/obj_solid.yy",},},
     {"id":{"name":"obj_text","path":"objects/obj_text/obj_text.yy",},},
+    {"id":{"name":"obj_ui_dw_menu","path":"objects/obj_ui_dw_menu/obj_ui_dw_menu.yy",},},
+    {"id":{"name":"obj_ui_lw_menu","path":"objects/obj_ui_lw_menu/obj_ui_lw_menu.yy",},},
     {"id":{"name":"obj_ui_quit","path":"objects/obj_ui_quit/obj_ui_quit.yy",},},
     {"id":{"name":"obj_ui_spawner","path":"objects/obj_ui_spawner/obj_ui_spawner.yy",},},
     {"id":{"name":"room_debug","path":"rooms/room_debug/room_debug.yy",},},

@@ -125,30 +125,39 @@ ini_close();
 ini_open("controls.ini");
 
 global.controls = {
-	keyboard: {
-        confirm: get_save("Keyboard", "Confirm"),
-        cancel: get_save("Keyboard", "Cancel"),
-        menu: get_save("Keyboard", "Menu"),
-        up: get_save("Keyboard", "Up"),
-        left: get_save("Keyboard", "Left"),
-        right: get_save("Keyboard", "Right"),
-        down: get_save("Keyboard", "Down")
-    },
-    controller: {
-        confirm: get_save("Controller", "Confirm"),
-        cancel: get_save("Controller", "Cancel"),
-        menu: get_save("Controller", "Menu"),
-        up: get_save("Controller", "Up"),
-        left: get_save("Controller", "Left"),
-        right: get_save("Controller", "Right"),
-        down: get_save("Controller", "Down")
-    }
+	confirm: {
+		keyboard: get_save("Keyboard", "Confirm"),
+		controller: get_save("Controller", "Confirm")
+	},
+	cancel: {
+		keyboard: get_save("Keyboard", "Cancel"),
+		controller: get_save("Controller", "Cancel")
+	},
+	menu: {
+		keyboard: get_save("Keyboard", "Menu"),
+		controller: get_save("Controller", "Menu")
+	},
+	up: {
+		keyboard: get_save("Keyboard", "Up"),
+		controller: get_save("Controller", "Up")
+	},
+	left: {
+		keyboard: get_save("Keyboard", "Left"),
+		controller: get_save("Controller", "Left")
+	},
+	right: {
+		keyboard: get_save("Keyboard", "Right"),
+		controller: get_save("Controller", "Right")
+	},
+	down: {
+		keyboard: get_save("Keyboard", "Down"),
+		controller: get_save("Controller", "Down")
+	}
 }
 
 ini_close();
 
 global.save = {};
-global.ephemerals = {};
 
 global.typers = {};
 
