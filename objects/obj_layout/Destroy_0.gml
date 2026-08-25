@@ -1,0 +1,1 @@
+array_foreach(items, function (item) { instance_destroy(item.inst) });
