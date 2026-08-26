@@ -3,6 +3,8 @@ content_len = 0;
 view_len = 0;
 scroll_pos = 0;
 scroll_max = 0;
+scroll_targets = [];
+scroll_index = 0;
 bx = x;
 by = y;
 
@@ -98,6 +100,18 @@ relayout = function () {
 
 		cursor += msize + gap;
 	}
+
+	scroll_targets = [0];
+	for (var i = 1; i < n; i++) {
+		var t = clamp(items[i].pos + (horizontal ? items[i].w : items[i].h) / 4, 0, scroll_max);
+		if (t > scroll_targets[array_length(scroll_targets) - 1])
+			array_push(scroll_targets, t);
+	}
+
+	if (scroll_max > 0 && scroll_targets[array_length(scroll_targets) - 1] < scroll_max)
+		array_push(scroll_targets, scroll_max);
+
+	scroll_index = clamp(scroll_index, 0, array_length(scroll_targets) - 1);
 }
 
 for (var i = 0; i < array_length(children); i++)

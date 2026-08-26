@@ -1,15 +1,21 @@
 if (!scroll || scroll_max <= 0) exit;
 
-var move = 0;
+var dir = 0;
 if (horizontal) {
-	if (btncheck("left")) move--;
-	if (btncheck("right")) move++;
+	if (btncheck_pressed("left")) dir--;
+	if (btncheck_pressed("right")) dir++;
 } else {
-	if (btncheck("up")) move--;
-	if (btncheck("down")) move++;
+	if (btncheck_pressed("up")) dir--;
+	if (btncheck_pressed("down")) dir++;
 }
 
-if (move == 0) exit;
+if (dir != 0)
+	scroll_index = clamp(scroll_index + dir, 0, array_length(scroll_targets) - 1);
 
-scroll_pos = clamp(scroll_pos + move * scroll_speed * timediv(1), 0, scroll_max);
+var target = scroll_targets[scroll_index];
+scroll_pos += (target - scroll_pos) * min(1, scroll_speed / 60 * timediv(1));
+
+if (abs(target - scroll_pos) < 0.5)
+	scroll_pos = target;
+
 relayout();

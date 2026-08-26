@@ -17,7 +17,7 @@ array_push(
 		new LayoutItem(obj_ui_dw_menu_button),
 		new LayoutItem(obj_ui_dw_menu_button),
 		new LayoutItem(obj_ui_dw_menu_button)
-	], display_get_gui_width() / 2, 0, false, {
+	], display_get_gui_width() / 2, 0, true, {
 		valign: fa_top,
 		margin_between: 32,
 		vieww: display_get_gui_width() / 2,
