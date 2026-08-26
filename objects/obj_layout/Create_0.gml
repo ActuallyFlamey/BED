@@ -3,6 +3,8 @@ content_len = 0;
 view_len = 0;
 scroll_pos = 0;
 scroll_max = 0;
+bx = x;
+by = y;
 
 spawn_item = function (item) {
 	var inst = instance_create_depth(0, 0, depth, item.object, {
@@ -14,7 +16,7 @@ spawn_item = function (item) {
 		inst: inst,
 		w: sprite_get_width(inst.sprite_index),
 		h: sprite_get_height(inst.sprite_index),
-		content: 0
+		pos: 0
 	});
 }
 
@@ -49,19 +51,27 @@ relayout = function () {
 	w = horizontal ? view_len : cross_ext;
 	h = horizontal ? cross_ext : view_len;
 
+	bx = x - w * (halign == fa_center ? 0.5 : halign == fa_right);
+	by = y - h * (valign == fa_middle ? 0.5 : valign == fa_bottom);
+
 	scroll_max = max(0, content_len - view_len);
 	scroll_pos = clamp(scroll_pos, 0, scroll_max);
 
+	var ih = item_halign == -1 ? halign : item_halign;
+	var iv = item_valign == -1 ? valign : item_valign;
+
 	var moff = 0;
-	switch (horizontal ? halign : valign) {
-		case fa_right:
-		case fa_bottom:
-			moff = view_len - content_len;
-			break;
-		case fa_center:
-		case fa_middle:
-			moff = (view_len - content_len) / 2;
-			break;
+	if (!scroll || content_len <= view_len) {
+		switch (horizontal ? ih : iv) {
+			case fa_right:
+			case fa_bottom:
+				moff = view_len - content_len;
+				break;
+			case fa_center:
+			case fa_middle:
+				moff = (view_len - content_len) / 2;
+				break;
+		}
 	}
 
 	var cursor = 0;
@@ -71,7 +81,7 @@ relayout = function () {
 		var csize = horizontal ? item.h : item.w;
 
 		var coff = 0;
-		switch (horizontal ? valign : halign) {
+		switch (horizontal ? iv : ih) {
 			case fa_right:
 			case fa_bottom:
 				coff = cross_ext - csize;
@@ -82,9 +92,9 @@ relayout = function () {
 				break;
 		}
 
-		item.content = cursor;
-		item.inst.x = x + (horizontal ? moff + cursor - scroll_pos : coff);
-		item.inst.y = y + (horizontal ? coff : moff + cursor - scroll_pos);
+		item.pos = moff + cursor;
+		item.inst.x = bx + (horizontal ? item.pos - scroll_pos : coff);
+		item.inst.y = by + (horizontal ? coff : item.pos - scroll_pos);
 
 		cursor += msize + gap;
 	}
