@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"8cecd3a2-dd2d-4384-b677-564c5df2de2f","name":"8cecd3a2-dd2d-4384-b677-564c5df2de2f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"3051f03f-0ae8-43c4-992b-019f7b8ae278","name":"3051f03f-0ae8-43c4-992b-019f7b8ae278","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":216,
+  "height":108,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"dbf90273-e83e-4029-b691-7d0406bc8cff","blendMode":0,"displayName":"default","isLocked":false,"name":"dbf90273-e83e-4029-b691-7d0406bc8cff","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"4f021efa-ec59-4c15-baff-d72856587e69","blendMode":0,"displayName":"default","isLocked":false,"name":"4f021efa-ec59-4c15-baff-d72856587e69","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_npc_originalstarwalker",
   "nineSlice":null,
@@ -69,14 +69,14 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8cecd3a2-dd2d-4384-b677-564c5df2de2f","path":"sprites/spr_npc_originalstarwalker/spr_npc_originalstarwalker.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"5d34029f-99cb-4d0b-b46f-454284d00e2f","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"3051f03f-0ae8-43c4-992b-019f7b8ae278","path":"sprites/spr_npc_originalstarwalker/spr_npc_originalstarwalker.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"728fb220-368b-4546-a6c4-9f8e92b4b63e","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":111,
-    "yorigin":216,
+    "xorigin":55,
+    "yorigin":108,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":222,
+  "width":111,
 }

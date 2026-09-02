@@ -67,7 +67,9 @@ for (var i = 1; i <= string_length(raw); i++) {
 	var charw = get_char_width(currchar, font, grid);
 
 	if (currchar == "\n") {
-		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*" ? 0 : get_char_width("* ", font, grid));
+		draw.x = realtextx + (string_char_at(display, clean_i + 1) == "*"
+			? 0
+			: get_char_width("*", font, grid) + get_char_width(" ", font, grid));
 		draw.y += lineh;
 
 		clean_i++;

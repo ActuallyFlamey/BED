@@ -1,9 +1,11 @@
 /// @desc Details a Tuple type.
 function Tuple() constructor {
-	items = []
+	items = [];
 	
 	static get = function (index) { return items[index]; }
 	static set = function (index, value) { array_set(items, index, value); }
+
+	static to_array = function () { return items; }
 }
 
 /// @desc Creates a Tuple. Use instead of an Array when it's not a list of items.
